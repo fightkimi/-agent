@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameForge AI — 游戏策划需求提效 Agent</title>
+    <meta name="description" content="将模糊的游戏设计灵感转化为可开发需求的AI智能助手">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Ambient Background -->
+        <div class="ambient-bg">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+
+        <!-- Top Nav -->
+        <nav class="top-nav">
+            <div class="nav-brand">
+                <span class="brand-icon">🎮</span>
+                <span class="brand-text">GameForge <span class="brand-ai">AI</span></span>
+            </div>
+            <div class="nav-phase-indicator" id="navPhaseIndicator">
+                <!-- Filled dynamically -->
+            </div>
+            <div class="nav-actions">
+                <button class="btn-icon" title="历史记录">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg>
+                </button>
+                <button class="btn-icon" title="设置">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- PHASE 0: Welcome / Idea Capture -->
+            <section class="phase-section active" id="phase0" data-phase="0">
+                <div class="phase-container">
+                    <div class="phase-welcome">
+                        <div class="welcome-badge">💡 P0 · 灵感捕捉</div>
+                        <h1 class="welcome-title">
+                            把你脑海中的想法<br>
+                            <span class="gradient-text">告诉我就好</span>
+                        </h1>
+                        <p class="welcome-subtitle">不需要整理，不需要格式，像聊天一样自由描述你的游戏设计灵感。<br>我会帮你提炼和整理。</p>
+                    </div>
+                    
+                    <div class="chat-area" id="chatArea0">
+                        <div class="chat-messages" id="chatMessages0">
+                            <div class="message ai-message fade-in">
+                                <div class="message-avatar">🤖</div>
+                                <div class="message-content">
+                                    <p>嘿！我是你的游戏设计助手 ✨</p>
+                                    <p>随便聊聊你最近在想的游戏设计吧——可以是一个系统、一个玩法、甚至只是一个感觉。</p>
+                                    <p class="message-hint">💡 小提示：你可以说"我想做一个像XXX的系统"、"有个关于XX的想法"等等</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <!-- Image preview strip -->
+                            <div class="upload-preview-strip hidden" id="uploadPreviewStrip0">
+                                <div class="preview-items" id="previewItems0"></div>
+                            </div>
+                            <!-- Hidden file input -->
+                            <input type="file" id="fileInput0" class="hidden-file-input" accept="image/*,.pdf,.doc,.docx" multiple>
+                            <div class="chat-input-wrapper">
+                                <button class="chat-attach-btn" id="attachBtn0" title="上传图片/参考文件" onclick="document.getElementById('fileInput0').click()">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                                </button>
+                                <textarea id="chatInput0" class="chat-input" placeholder="描述你的游戏设计灵感..." rows="1"></textarea>
+                                <button class="chat-send-btn" id="sendBtn0" data-phase="0">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+                                </button>
+                            </div>
+                            <div class="chat-input-tips">
+                                <span class="tip-tag">🎙️ 语音输入</span>
+                                <span class="tip-tag tip-tag-clickable" onclick="document.getElementById('fileInput0').click()">📎 上传参考图片</span>
+                                <span class="tip-tag">支持拖拽上传</span>
+                                <span class="tip-tag">Enter 发送</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Idea Card (appears after conversation) -->
+                    <div class="idea-card hidden" id="ideaCard0">
+                        <div class="idea-card-header">
+                            <span class="idea-card-badge">✨ AI 自动提取的灵感卡片</span>
+                            <span class="idea-card-status">等待确认</span>
+                        </div>
+                        <div class="idea-card-body">
+                            <div class="idea-field">
+                                <label>一句话描述</label>
+                                <p id="ideaSummary" class="idea-value editable"></p>
+                            </div>
+                            <div class="idea-field">
+                                <label>关键词标签</label>
+                                <div class="idea-tags" id="ideaTags"></div>
+                            </div>
+                            <div class="idea-field">
+                                <label>参考游戏</label>
+                                <p id="ideaRef" class="idea-value"></p>
+                            </div>
+                            <div class="idea-field">
+                                <label>核心兴奋点</label>
+                                <p id="ideaExcitement" class="idea-value highlight"></p>
+                            </div>
+                        </div>
+                        <div class="idea-card-actions">
+                            <button class="btn btn-secondary" onclick="restartChat()">继续聊聊</button>
+                            <button class="btn btn-primary" onclick="goToPhase(1)">确认，进入概念澄清 →</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PHASE 1: Concept Clarification -->
+            <section class="phase-section" id="phase1" data-phase="1">
+                <div class="phase-container">
+                    <div class="phase-header-bar">
+                        <div class="phase-header-left">
+                            <button class="btn-back" onclick="goToPhase(0)">← 返回</button>
+                            <div class="phase-badge orange">🎯 P1 · 概念澄清</div>
+                        </div>
+                        <div class="phase-progress-mini">
+                            <span class="progress-text">完成度</span>
+                            <div class="progress-bar-mini"><div class="progress-fill-mini" id="p1Progress" style="width:0%"></div></div>
+                            <span class="progress-percent" id="p1ProgressText">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="concept-layout">
+                        <!-- Left: AI Conversation -->
+                        <div class="concept-chat">
+                            <div class="chat-messages concept-messages" id="chatMessages1">
+                                <!-- Filled dynamically -->
+                            </div>
+                            <div class="chat-input-area">
+                                <div class="chat-input-wrapper">
+                                    <textarea id="chatInput1" class="chat-input" placeholder="回答 AI 的问题..." rows="1"></textarea>
+                                    <button class="chat-send-btn" id="sendBtn1" data-phase="1">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Concept Card (live updating) -->
+                        <div class="concept-card-panel">
+                            <div class="concept-card">
+                                <h3 class="concept-card-title">📝 概念说明书 <span class="live-badge">实时更新</span></h3>
+                                <div class="concept-dimensions">
+                                    <div class="dimension-item" id="dim-experience" data-status="pending">
+                                        <div class="dimension-header">
+                                            <span class="dimension-icon">🎮</span>
+                                            <span class="dimension-name">玩家体验目标</span>
+                                            <span class="dimension-status-badge">待确认</span>
+                                        </div>
+                                        <div class="dimension-content" id="dimContent-experience">
+                                            <p class="dim-placeholder">AI 将在对话中引导你明确这一维度</p>
+                                        </div>
+                                    </div>
+                                    <div class="dimension-item" id="dim-position" data-status="pending">
+                                        <div class="dimension-header">
+                                            <span class="dimension-icon">📐</span>
+                                            <span class="dimension-name">系统定位</span>
+                                            <span class="dimension-status-badge">待确认</span>
+                                        </div>
+                                        <div class="dimension-content" id="dimContent-position">
+                                            <p class="dim-placeholder">AI 将在对话中引导你明确这一维度</p>
+                                        </div>
+                                    </div>
+                                    <div class="dimension-item" id="dim-boundary" data-status="pending">
+                                        <div class="dimension-header">
+                                            <span class="dimension-icon">🎯</span>
+                                            <span class="dimension-name">设计边界</span>
+                                            <span class="dimension-status-badge">待确认</span>
+                                        </div>
+                                        <div class="dimension-content" id="dimContent-boundary">
+                                            <p class="dim-placeholder">AI 将在对话中引导你明确这一维度</p>
+                                        </div>
+                                    </div>
+                                    <div class="dimension-item" id="dim-success" data-status="pending">
+                                        <div class="dimension-header">
+                                            <span class="dimension-icon">📊</span>
+                                            <span class="dimension-name">成功标准</span>
+                                            <span class="dimension-status-badge">待确认</span>
+                                        </div>
+                                        <div class="dimension-content" id="dimContent-success">
+                                            <p class="dim-placeholder">AI 将在对话中引导你明确这一维度</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="concept-card-footer">
+                                    <button class="btn btn-primary btn-block disabled" id="p1NextBtn" onclick="goToPhase(2)">完成全部维度确认后进入下一阶段</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PHASE 2: Feature Decomposition -->
+            <section class="phase-section" id="phase2" data-phase="2">
+                <div class="phase-container">
+                    <div class="phase-header-bar">
+                        <div class="phase-header-left">
+                            <button class="btn-back" onclick="goToPhase(1)">← 返回</button>
+                            <div class="phase-badge yellow">🧩 P2 · 功能拆解</div>
+                        </div>
+                        <div class="phase-header-right">
+                            <button class="btn btn-ghost" id="regenerateBtn">🔄 重新生成</button>
+                        </div>
+                    </div>
+
+                    <div class="decomposition-area">
+                        <!-- AI generating animation -->
+                        <div class="ai-generating" id="aiGenerating2">
+                            <div class="generating-animation">
+                                <div class="gen-dot"></div>
+                                <div class="gen-dot"></div>
+                                <div class="gen-dot"></div>
+                            </div>
+                            <p class="generating-text">AI 正在基于概念说明书拆解功能模块...</p>
+                        </div>
+
+                        <!-- Feature columns -->
+                        <div class="feature-columns hidden" id="featureColumns">
+                            <div class="feature-column" data-priority="p0">
+                                <div class="column-header p0-header">
+                                    <span class="column-priority">P0</span>
+                                    <span class="column-title">本期必做</span>
+                                    <span class="column-count" id="p0Count">0</span>
+                                </div>
+                                <div class="column-body" id="p0Column"></div>
+                            </div>
+                            <div class="feature-column" data-priority="p1">
+                                <div class="column-header p1-header">
+                                    <span class="column-priority">P1</span>
+                                    <span class="column-title">重要可后续</span>
+                                    <span class="column-count" id="p1Count">0</span>
+                                </div>
+                                <div class="column-body" id="p1Column"></div>
+                            </div>
+                            <div class="feature-column" data-priority="p2">
+                                <div class="column-header p2-header">
+                                    <span class="column-priority">P2</span>
+                                    <span class="column-title">锦上添花</span>
+                                    <span class="column-count" id="p2Count">0</span>
+                                </div>
+                                <div class="column-body" id="p2Column"></div>
+                            </div>
+                        </div>
+
+                        <!-- Dependency graph -->
+                        <div class="dependency-section hidden" id="dependencySection">
+                            <h3 class="section-title">🔗 模块依赖关系</h3>
+                            <div class="dependency-graph" id="dependencyGraph">
+                                <!-- SVG dependency graph rendered here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="phase-footer hidden" id="phase2Footer">
+                        <div class="footer-info">
+                            <span>💡 拖拽卡片可调整优先级 · 点击卡片可编辑详情</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="goToPhase(3)">确认拆解，进入需求细化 →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PHASE 3: Requirement Specification -->
+            <section class="phase-section" id="phase3" data-phase="3">
+                <div class="phase-container">
+                    <div class="phase-header-bar">
+                        <div class="phase-header-left">
+                            <button class="btn-back" onclick="goToPhase(2)">← 返回</button>
+                            <div class="phase-badge green">📋 P3 · 需求细化</div>
+                        </div>
+                        <div class="phase-progress-mini">
+                            <span class="progress-text">文档完成度</span>
+                            <div class="progress-bar-mini"><div class="progress-fill-mini green-fill" id="p3Progress" style="width:0%"></div></div>
+                            <span class="progress-percent" id="p3ProgressText">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-layout">
+                        <!-- Module tabs -->
+                        <div class="spec-sidebar">
+                            <h4 class="sidebar-title">功能模块</h4>
+                            <div class="module-tabs" id="moduleTabs">
+                                <!-- Filled dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Spec editor -->
+                        <div class="spec-editor" id="specEditor">
+                            <div class="spec-module-title" id="specModuleTitle">
+                                <!-- Filled dynamically -->
+                            </div>
+
+                            <div class="spec-sections" id="specSections">
+                                <!-- Filled dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="phase-footer">
+                        <div class="footer-info">
+                            <span>⚠️ 标注的项需要你确认或补充</span>
+                        </div>
+                        <button class="btn btn-primary" id="p3NextBtn" onclick="goToPhase(4)">提交评审预检 →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PHASE 4: Review Pre-check -->
+            <section class="phase-section" id="phase4" data-phase="4">
+                <div class="phase-container">
+                    <div class="phase-header-bar">
+                        <div class="phase-header-left">
+                            <button class="btn-back" onclick="goToPhase(3)">← 返回</button>
+                            <div class="phase-badge blue">✅ P4 · 评审预检</div>
+                        </div>
+                    </div>
+
+                    <!-- Scanning animation -->
+                    <div class="review-scanning" id="reviewScanning">
+                        <div class="scan-animation">
+                            <div class="scan-circle"></div>
+                            <div class="scan-circle delay-1"></div>
+                            <div class="scan-circle delay-2"></div>
+                        </div>
+                        <p class="scan-text">AI 正在检查需求文档...</p>
+                        <div class="scan-checklist" id="scanChecklist">
+                            <!-- Filled dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Review Report -->
+                    <div class="review-report hidden" id="reviewReport">
+                        <div class="report-header">
+                            <h2 class="report-title">📊 评审预检报告</h2>
+                            <div class="report-meta">
+                                <span>宠物养成系统 v1.0</span>
+                                <span>·</span>
+                                <span id="reportDate"></span>
+                            </div>
+                        </div>
+
+                        <div class="report-scores">
+                            <div class="score-card completeness">
+                                <div class="score-ring" id="completenessRing">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="42" class="ring-bg"/>
+                                        <circle cx="50" cy="50" r="42" class="ring-fill" id="completenessCircle"/>
+                                    </svg>
+                                    <span class="score-value" id="completenessValue">0%</span>
+                                </div>
+                                <span class="score-label">完整性</span>
+                            </div>
+                            <div class="score-card consistency">
+                                <div class="score-ring">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="42" class="ring-bg"/>
+                                        <circle cx="50" cy="50" r="42" class="ring-fill" id="consistencyCircle"/>
+                                    </svg>
+                                    <span class="score-value" id="consistencyValue">0%</span>
+                                </div>
+                                <span class="score-label">一致性</span>
+                            </div>
+                            <div class="score-card feasibility">
+                                <div class="score-ring">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="42" class="ring-bg"/>
+                                        <circle cx="50" cy="50" r="42" class="ring-fill" id="feasibilityCircle"/>
+                                    </svg>
+                                    <span class="score-value" id="feasibilityValue">0%</span>
+                                </div>
+                                <span class="score-label">可行性</span>
+                            </div>
+                        </div>
+
+                        <div class="report-details" id="reportDetails">
+                            <!-- Filled dynamically -->
+                        </div>
+
+                        <div class="report-actions">
+                            <button class="btn btn-secondary" onclick="goToPhase(3)">返回修改需求</button>
+                            <button class="btn btn-primary btn-export">📄 导出需求文档</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
